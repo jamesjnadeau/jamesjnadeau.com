@@ -1,0 +1,37 @@
+---
+date: 2026-12-11
+title: "Week of Dec 7: compare pages, trackers, CodeGraph"
+description: "Side-by-side merger committee pages and weekly trackers for the Vermont budget tool, plus a CodeGraph plugin and image changes for Hermes."
+---
+
+h1 Week of Dec 7: compare pages, trackers, CodeGraph
+
+p Most of this week went into #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review') vt-education-budget-review], with a smaller new project for Hermes Agent and some work on private projects.
+
+h2 Vermont education budget review
+
+ul
+  li
+    | Compare pages: each of the 18 Act 170 merger committees now has a page showing its districts side by side, covering pupils, education spending and homestead tax rates, with a CSV download and a coverage report listing records that did not match (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/124') #124], #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/125') #125]).
+  li
+    | A third stage adds state test results to those pages. That one is still open as #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/127') #127].
+  li
+    | Group tracker pages at /groupings/&lt;n&gt;/tracker/, each backed by one markdown file, plus a weekly update job that keeps them current (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/108') #108], #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/110') #110]).
+  li
+    | After one group's first run came back empty, I found the district's merger page sat two clicks down a menu that the page reader drops. I added a links command so the job can see those pages, and 17 deep pages to the source registry (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/117') #117]).
+  li
+    | Copy and content: a "What's this all about?" banner on the home page, a plain-language explanation of the AIR foundation formula report, and a pass to remove AI-writing tells from public text.
+  li
+    | I also opened a spec for making the site answer residents' questions first (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/126') #126]). It is still open.
+
+h2 Hermes
+
+ul
+  li
+    | New public repo #[a(href='https://github.com/jamesjnadeau/hermes-codegraph') hermes-codegraph]: a Hermes Agent plugin that gives agents CodeGraph for code search. It has a skill, a pinned and checksum-verified installer, and #[code hermes codegraph doctor] and #[code install] commands. The first commits landed on December 10, along with a round of review fixes.
+  li
+    | In #[a(href='https://github.com/jamesjnadeau/hermes-workers') hermes-workers], I replaced the Alpine images with CodeGraph in the Debian default image, since CodeGraph's bundled Node runtime does not run on musl and no profile needed Alpine.
+
+h2 Elsewhere
+
+p I also made changes on a couple of private projects, including a members-only page that merged. I am leaving the details out here.
