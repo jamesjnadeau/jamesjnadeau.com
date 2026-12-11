@@ -19,7 +19,7 @@ What you need to know. Last updated 12/11/2026
 ### 💻 What it is I do here
 
 - Director of Data Quality and Integrity, Green Mountain Care Board
-- Mange the data systems the GMCB uses, ensures analysts have a the data and systems in place to be successful.  
+- Mange the data systems the GMCB uses, ensures analysts have everything in place to be successful.  
 
 ### 🏡 Where I'm based
 
