@@ -1,92 +1,70 @@
 ---
 title: Working with James
-description: "How to work with James J Nadeau: how I like to communicate, how I run meetings, and a little about me outside of work."
+description: "How to work with James: how I like to communicate, how I run meetings, and a little about me outside of work."
 date: 2026-12-11
 ---
 
 # Working with James
 
-What you need to know. Last updated [FILL IN: Month D, YYYY]
-
-## 🌴 Upcoming Vacation 🌴
-
-[FILL IN: one line on how much PTO detail you do or don't expect from others.]
-
-- [FILL IN: dates, where or what, or "None"]
+What you need to know. Last updated 12/11/2026
 
 ## James @ Work
 
 ### 👤 Who I am
 
-- [FILL IN: name]
-- [FILL IN: pronouns]
-- MBTI: [FILL IN: type, with a link to your result]
-- Strengthsfinder:
-  - [FILL IN: theme 1]
-  - [FILL IN: theme 2]
-  - [FILL IN: theme 3]
-  - [FILL IN: theme 4]
-  - [FILL IN: theme 5]
-
+- James Nadeau
+- He/Him
+- Computer and Systems Engineer
+  
 ### 💻 What it is I do here
 
-- [FILL IN: title and organization]
-- [FILL IN: one sentence on your role and what your team owns]
+- Director of Data Quality and Integrity, Green Mountain Care Board
+- Mange the data systems the GMCB uses, ensures analysts have a the data and systems in place to be successful.  
 
 ### 🏡 Where I'm based
 
-- [FILL IN: town, state]
-- I'm generally online [FILL IN: hours and time zone]
+- Weybridge, VT
+- I'm generally online between 6am and 3pm
 
 ### 📲 Getting a hold of me
 
 **During work hours, how do you make sure I see your message?**
 
-- [FILL IN: preferred channel, e.g. text, phone or chat]
-- [FILL IN: chat tool] triage order is:
-  - [FILL IN: 1st]
-  - [FILL IN: 2nd]
-  - [FILL IN: 3rd]
-  - [FILL IN: 4th]
-- My email gets looked at [FILL IN: how often]
+- Teams is the best way to get ahold of me quickly, I'll usually respond within a few mintues
+- My email gets looked at in the morning and sometimes in the afternoon
 
 **Outside of work hours:**
 
-- [FILL IN: whether and how to reach you]
-- [FILL IN: what counts as a true urgency, and why you ask people to limit it]
+- Don't :) but if you do need to, I can provide my cell phone to you.
 
 ### 👥 How I feel about meetings
 
-- [FILL IN: agendas, your stance]
-  - [FILL IN: why, and what you do with them]
-  - [FILL IN: what you want to know up front, e.g. why you're invited and what's needed from you]
-- [FILL IN: cadence preference, e.g. weekly check-ins or standups]
-- [FILL IN: back-to-back meetings versus blocks of focus time]
+- If your message could be conveyed via email, please do so
+- I believe every meeting should have an agenda so that I can ensure I'm able to be prepared for it.
+- If it's important, it should be written down and agreed upon. 
+- I would prefer meetings stacked up over spread out.
 
 ## James @ Not-work
 
 ### 👨‍👩‍👧 Family
 
-- [FILL IN: partner]
-- [FILL IN: kids, pets or others, with ages if you want]
+- Wife, Sally
+- Kids, Tyson, Calvin
 
 ### 🌎 Originally from...
 
-- [FILL IN: where you grew up]
-- [FILL IN: education]
-- [FILL IN: other places you've lived]
+- Plymouth VT
 
 ### 🍲 For fun
 
-- [FILL IN: hobby 1, with a line of detail]
-- [FILL IN: hobby 2, with a line of detail]
-- Games: [FILL IN]
-- Books: [FILL IN: genres and favorites]
+- High School Football Referee: https://vermont-football-officials.org/
+- 3d Printing: I own too many 3d printers
+- Sailing, Swimming and anything water
 
 ### 🧑‍💼 My career in 5 bullets
 
-- [FILL IN: 1, how you started]
-- [FILL IN: 2]
-- [FILL IN: 3]
-- [FILL IN: 4]
-- [FILL IN: 5, why you're here now]
+- Worked as a PHP developer across many industries: garden.org, LMS, plumbing, direct marketing
+- Created minimum viable products(MVP) for various clients for about 7 years wile working remotely. 
+- Did some various large client consulting and would up helping the VT AOE wrangle a new collection system that was over budget and past due.
+- Got sucked into filling a void and became the Education Data Administrator for the state of Vermont. I migrated the collection system used by 52 LEA's with 4 different SIS systems to an Ed-Fi based solution.
+- In March of 2026, I was convinced to join the Green Mountain Care Board by the same person who got me to join AOE. Since joining I've helped restore a dataset that had not been published in 3 years, and drove the adoption of the Tuva project as a modeling solution for GMCB's data.
