@@ -14,13 +14,13 @@ collection mechanism, replacing the [original collection system](/projects/aoe-c
 I was first brought in to help wrangle.
 
 After two pilot years in school years 2023 and 2024, the first Ed-Fi collection
-was school year 2025. Moving to it meant migrating 52 local education agencies
+was school year 2025. Moving to it meant working with 52 local education agencies
 (LEAs), using 4 different student information systems (SISs). Today it collects
-the majority of the education data Vermont collects.
+the majority of the education data Vermont collects, and was estimated to save Vermont 1 million dollars in staff resource time.
 
 I also created a custom pipeline that exports the Ed-Fi data into a longitudinal
-store, which lives in Databricks.
+store, which lives in Databricks. This is used to do federal and public reporting of the collected data and feeds the [Vermont Education Dashboard](https://education.vermont.gov/accountability-data/vermont-education-dashboard).
 
 As a path forward, I started work on moving that to the
 [Enable Data Union](https://enabledataunion.org/) project, an open framework for
-Ed-Fi analytics. There's plenty left to do there.
+Ed-Fi analytics. There's plenty left to do there, and I wish that project was available before I created my own solution to fill the gap.
