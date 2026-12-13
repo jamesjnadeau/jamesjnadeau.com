@@ -69,3 +69,25 @@ test('the TIL feed excludes the TIL index and matches the index order', () => {
     'RSS order diverges from the /til/ index order',
   );
 });
+
+// /projects/contenttools/: the demo's sample post is rendered at build time
+// from the same file the editor fetches, and a reader loads none of the editor.
+const CT_PAGE = path.join(SITE, 'projects', 'contenttools', 'index.html');
+
+test('the ContentTools page renders the sample post at build time', () => {
+  const s = read(CT_PAGE);
+  assert.match(s, /<h2[^>]*>We don(&#39;|')t make mistakes<\/h2>/);
+  assert.match(s, /data-src="\/files\/contenttools-demo\/happy-little-post\.md"/);
+  assert.ok(existsSync(path.join(SITE, 'files', 'contenttools-demo', 'happy-little-post.md')));
+});
+
+test('the ContentTools page loads no editor until asked', () => {
+  const s = read(CT_PAGE);
+  assert.doesNotMatch(s, /<script[^>]+src="\/cms\//);
+  assert.doesNotMatch(s, /<link[^>]+href="\/cms\//);
+  assert.doesNotMatch(s, /name="cms:entry"/);
+});
+
+test('the projects index links the ContentTools page', () => {
+  assert.match(read(path.join(SITE, 'projects', 'index.html')), /href="\/projects\/contenttools\/"/);
+});
