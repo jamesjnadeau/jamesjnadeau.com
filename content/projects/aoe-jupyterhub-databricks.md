@@ -5,6 +5,10 @@ description: A JupyterHub environment with Kerberos single sign-on to SQL servic
 
 # JupyterHub to Databricks
 
+<div>
+	<img class="img-fluid img-rounded" src="/files/aoe-jupyterlab.png" alt="Screenshot of JupyterLab with an example notebook that loads the team's aoe helper library and pulls organizations, supervisory unions and data managers from SharePoint" />
+</div>
+
 ***
 
 *Part of my work as Education Data Administrator at the Vermont Agency of Education (2019–2026).*

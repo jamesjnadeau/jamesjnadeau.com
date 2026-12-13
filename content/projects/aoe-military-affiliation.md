@@ -5,7 +5,17 @@ description: Adding military affiliation to Vermont's student census to meet a f
 
 # Military Affiliation
 
+<div>
+	<a href="https://datacollection.education.vermont.gov/Collections/Military-Affiliation/">
+		<img class="img-fluid img-rounded" src="/files/aoe-military-affiliation.png" alt="Screenshot of the Military Affiliation collection page on the Agency of Education Data Collection and Reporting Knowledge Base" />
+	</a>
+</div>
+
 ***
+
+<div>
+	<h4 class="content"><a class="btn btn-primary" href="https://datacollection.education.vermont.gov/Collections/Military-Affiliation/">See the Military Affiliation guidance</a></h4>
+</div>
 
 *Part of my work as Education Data Administrator at the Vermont Agency of Education (2019–2026).*
 

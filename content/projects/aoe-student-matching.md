@@ -5,7 +5,17 @@ description: An automated system that assigns a unique ID to every student in Ve
 
 # Automated Student Matching
 
+<div>
+	<a href="https://datacollection.education.vermont.gov/Forms/student_match_upload/">
+		<img class="img-fluid img-rounded" src="/files/aoe-student-match-upload.png" alt="Screenshot of the Student Match Upload form on the Agency of Education Data Collection and Reporting Knowledge Base" />
+	</a>
+</div>
+
 ***
+
+<div>
+	<h4 class="content"><a class="btn btn-primary" href="https://datacollection.education.vermont.gov/Forms/student_match_upload/">See the Student Match Upload</a></h4>
+</div>
 
 *Part of my work as Education Data Administrator at the Vermont Agency of Education (2019–2026).*
 

@@ -5,7 +5,17 @@ description: Leading Vermont's move to Ed-Fi for statewide education data collec
 
 # Ed-Fi in Vermont
 
+<div>
+	<a href="https://datacollection.education.vermont.gov/Ed-Fi/">
+		<img class="img-fluid img-rounded" src="/files/aoe-ed-fi.png" alt="Screenshot of the Ed-Fi Integration page on the Agency of Education Data Collection and Reporting Knowledge Base" />
+	</a>
+</div>
+
 ***
+
+<div>
+	<h4 class="content"><a class="btn btn-primary" href="https://datacollection.education.vermont.gov/Ed-Fi/">See the Ed-Fi guidance</a></h4>
+</div>
 
 *Part of my work as Education Data Administrator at the Vermont Agency of Education (2019–2026).*
 
