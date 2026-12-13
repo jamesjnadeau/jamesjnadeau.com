@@ -77,7 +77,11 @@ section#ct-demo
     button.btn.btn-outline-secondary(type='button' data-ct-demo='reset' hidden) Reset
   p#ct-demo-status.small.text-muted(role='status')
 
-  #ct-demo-stage(data-src=ctDemo.src) !{ctDemo.html}
+  //- The sample post, rendered at build time from the same file the editor
+  //- fetches (contenttools.11tydata.js). The Pug editor's preview has no
+  //- Eleventy data, so there it's empty; data-build-only tells
+  //- test/cms/pug.test.js to expect that.
+  #ct-demo-stage(data-src='/files/contenttools-demo/happy-little-post.md' data-build-only) !{typeof ctDemo === 'undefined' ? '' : ctDemo.html}
 
   #ct-demo-output.mt-4(hidden)
     ul.nav.nav-tabs(role='tablist')
