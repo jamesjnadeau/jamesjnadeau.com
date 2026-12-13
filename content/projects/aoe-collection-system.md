@@ -13,10 +13,11 @@ I started at the Agency of Education as a contractor at the start of 2019. I was
 brought in to help the data team adopt a large new data collection system, one
 that was having a hard time getting off the ground.
 
-A lot of my early work was helping people get the system working for them:
-figuring out what it actually did, where it didn't fit how Vermont collects data,
-and how to get schools' submissions through it.
+A lot of my early work was helping people use tools other than excel to perform automation of their work.
+I automated the process of moving the data around for the ADM, and I helped reverse engineer the tables used in the system so we could directly access it without first manually downloading it.
+Jupyter was used as a easy to start development platform, and I ran an install party where we got everyone to anaconda installed and running on their laptops.
+From there, I coached some, and helped others, move their work to scripts based on Jupyter notebooks.
 
-That system was eventually replaced. A few years later I led the move to
+That system was eventually replaced a few years later when I led the move to
 [Ed-Fi](/projects/aoe-ed-fi), which is how Vermont collects most of its education
 data today.
