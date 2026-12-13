@@ -81,7 +81,7 @@ function mount(stage, doc) {
     if (mine !== generation || !el.isConnected) return;
     el.editorApp.ignition()?.state('editing');
     setState('editing');
-    startButton().disabled = true;
+    editingButtons();
   });
   el.addEventListener('ct-stopped', () => {
     if (mine !== generation || !el.isConnected) return;
@@ -92,9 +92,21 @@ function mount(stage, doc) {
 
   stage.replaceChildren(el);
 
-  // The switch sits at the top of the window by default, under this site's
-  // fixed header; move it to the bottom right corner.
-  el.adoptStyles('.ct-widget.ct-ignition { top: auto; left: auto; right: 24px; bottom: 24px; }');
+  // Barba's entrance animation (animate.css, fill-mode both) leaves a
+  // transform on the page container, which would make the editor's
+  // position: fixed controls (toolbox, switch) scroll with the page instead of
+  // staying in the window. Drop the fill, not the animation: Barba's leave
+  // transition waits for an animationend on this element.
+  const container = stage.closest('[data-barba="container"]');
+  if (container) {
+    container.style.animationFillMode = 'none';
+    // A visitor fast enough to press Start mid-entrance: end it now.
+    for (const animation of container.getAnimations()) animation.finish();
+  }
+
+  // The switch's default corner (top left) is under this site's fixed header;
+  // move it just below the header.
+  el.adoptStyles('.ct-widget.ct-ignition { top: 96px; }');
 
   // No image tool: it needs an uploader, and a blob: URL in the Markdown
   // would be a lie about what a save produces.
@@ -106,12 +118,19 @@ function mount(stage, doc) {
   begin(el);
   current = { stage, el, doc };
   setState('editing');
-  startButton().disabled = true;
+  editingButtons();
   resetButton().hidden = false;
 }
 
 const startButton = () => document.querySelector('[data-ct-demo="start"]');
 const resetButton = () => document.querySelector('[data-ct-demo="reset"]');
+
+/** While editing, the page button saves. The switch's tick and cross are
+ *  plain divs a keyboard can't reach, so this is the keyboard's way out. */
+function editingButtons() {
+  startButton().textContent = 'Save';
+  startButton().disabled = false;
+}
 
 /** Starts editing. Starting from code, not the pencil, leaves the switch
  *  showing the pencil; put it in its editing state so the tick and cross
@@ -127,12 +146,14 @@ async function start() {
   if (current && !current.stage.isConnected) current = null;
 
   if (current) {
-    // Edit again, on the same element, so the next save is still compared
-    // with the original file.
-    if (!current.el.editorApp.isEditing()) {
+    if (current.el.editorApp.isEditing()) {
+      current.el.stop(true); // Save
+    } else {
+      // Edit again, on the same element, so the next save is still compared
+      // with the original file.
       begin(current.el);
       setState('editing');
-      startButton().disabled = true;
+      editingButtons();
     }
     return;
   }

@@ -300,3 +300,45 @@ test('a failed load shows a message and the button works again', async () => {
     await page.close();
   }
 });
+
+// The switch's tick and cross are plain divs, so the page button is how a
+// keyboard user saves.
+test('a keyboard user can save with the page button', async () => {
+  const { page, errors } = await open(PAGE);
+  try {
+    await startEditing(page);
+    assert.equal(await page.$eval('[data-ct-demo="start"]', (b) => [b.textContent, b.disabled].join()), 'Save,false');
+    await caretIn(page, 1);
+    await page.keyboard.type('Honestly, ');
+    await page.focus('[data-ct-demo="start"]');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.ctDemo.saves === 1, { timeout: 10000 });
+    assert.equal(await text(page, 'ct-demo-summary'), '1 changed, 0 added, 0 removed');
+    assert.equal(await page.$eval('[data-ct-demo="start"]', (b) => b.textContent), 'Edit again');
+    await clean(page, errors);
+  } finally {
+    await page.close();
+  }
+});
+
+// The page's #container keeps the transform its entrance animation left,
+// which would pin the editor's fixed-position controls to it instead of the
+// window.
+test('the switch stays on screen while the page scrolls', async () => {
+  const { page, errors } = await open(PAGE);
+  try {
+    await startEditing(page);
+    for (const y of [0, 100000]) {
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+      const inView = await page.evaluate(() => {
+        const r = document.querySelector('content-tools-editor').shadowRoot
+          .querySelector('.ct-ignition__button--confirm').getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= window.innerHeight;
+      });
+      assert.equal(inView, true, `tick off screen at scrollY=${y}`);
+    }
+    await clean(page, errors);
+  } finally {
+    await page.close();
+  }
+});
