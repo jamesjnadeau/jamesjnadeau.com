@@ -22,12 +22,9 @@ a minute.
 
 - A projects page at `/projects/contenttools/`, linked from the
   **Examples/Misc/HackVT** list on `/projects/` (`content/projects/index.pug`).
-- A write-up in James's voice: why he forked an editor that had been
-  unmaintained since 2022; what changed (CoffeeScript → TypeScript, markdown
-  mode with byte-preserving saves, a git-backed CMS where every save becomes
-  a pull request, editing on the site's own published page); where it stands
-  (rc.5, what is still owed by hand). Links to the repo. It can mention that
-  this site's own pages are edited with it (`/admin/`).
+- A write-up in James's voice (see Design → Page for his points): why he
+  forked it, how (LLM-assisted migration), what changed, what he thinks of
+  it, and the honest caveat about the git workflow. Links to the repo.
 - The demo, below the write-up:
   - **Start editing** loads the editor and makes the sample post editable,
     using the markdown-mode toolbox.
@@ -132,8 +129,35 @@ James picked A.
 `title`, `description`. Short `h1` ("ContentTools 2" or similar). Write-up
 first, then a `Try it` section with the demo. Content is written in James's
 voice (casual, first person, short paragraphs, like
-`content/projects/speak_and_spell.md`). Facts come only from the fork's
-README/docs; anything else is marked for James to confirm.
+`content/projects/speak_and_spell.md`).
+
+**What the write-up says (James, 2026-12-13, in his words):**
+
+> I loved this editor, but the fact that it was written in coffee script and
+> didn't seem to be supported anymore made it difficult for me to use with
+> projects for others. I saw an opportunity to use LLM assisted development
+> to migrate this project to more modern tools. I find this UI/UX to be
+> excellent, and I love using it to edit pages and content. It does take a
+> bit for others to get used to this type of workflow with git involved.
+
+Build the write-up around those points, in this order:
+
+1. Why: he loved the editor, but it was CoffeeScript and unmaintained, so he
+   couldn't use it on projects for other people.
+2. How: he migrated it to modern tools with LLM-assisted development.
+3. What changed: from the fork's README. Use only facts from it:
+   TypeScript/ES modules/Vite, markdown mode with byte-preserving saves, a
+   git-backed CMS where a save becomes a pull request, editing on the
+   published page, rc.5 status.
+4. What he thinks: the UI/UX is excellent and he loves using it, including
+   on this site (`/admin/`) and vermont-football-officials.org (link to `/projects/vermont-football-officials.org/`,
+   merged in #118).
+5. The honest caveat: the git workflow takes others a while to get used to.
+   That leads into the demo: "here's what a save turns into".
+
+His sentences can be lightly edited for flow, but keep his claims and don't
+add new opinions. No `[FILL IN]` markers are needed; the PR is a normal
+(non-draft) PR for his review.
 
 ### Sample post
 
