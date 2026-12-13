@@ -91,3 +91,27 @@ test('the ContentTools page loads no editor until asked', () => {
 test('the projects index links the ContentTools page', () => {
   assert.match(read(path.join(SITE, 'projects', 'index.html')), /href="\/projects\/contenttools\/"/);
 });
+
+// The demo on /projects/contenttools/ imports these two from /cms/ when a
+// visitor presses Start. Every module they reach, statically or by import(),
+// must have shipped beside them: a missing chunk 404s only on that click.
+test('the ContentTools demo modules shipped with everything they import', () => {
+  const SPEC = /(?:\bfrom\s*|\bimport\s*\(\s*)["'](\.{1,2}\/[^"']+)["']/g;
+  const seen = new Set();
+  const missing = [];
+  const walk = (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    if (!existsSync(file)) {
+      missing.push(file);
+      return;
+    }
+    for (const [, spec] of read(file).matchAll(SPEC)) {
+      walk(path.resolve(path.dirname(file), spec));
+    }
+  };
+  walk(path.resolve(SITE, 'cms', 'element.js'));
+  walk(path.resolve(SITE, 'cms', 'markdown.js'));
+  assert.deepEqual(missing, []);
+  assert.ok(seen.size > 2, 'expected the entries to import chunks');
+});
