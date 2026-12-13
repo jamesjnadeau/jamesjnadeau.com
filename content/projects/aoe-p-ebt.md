@@ -5,7 +5,17 @@ description: Collecting information from Vermont schools during COVID so P-EBT a
 
 # P-EBT and Summer EBT
 
+<div>
+	<a href="https://summerebt.vermont.gov/">
+		<img class="img-fluid img-rounded" src="/files/aoe-summer-ebt.png" alt="Screenshot of the Vermont Summer EBT home page" />
+	</a>
+</div>
+
 ***
+
+<div>
+	<h4 class="content"><a class="btn btn-primary" href="https://summerebt.vermont.gov/">Visit Vermont Summer EBT</a></h4>
+</div>
 
 *Part of my work as Education Data Administrator at the Vermont Agency of Education (2019–2026).*
 
