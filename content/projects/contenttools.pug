@@ -102,6 +102,27 @@ section#ct-demo
           span.ct-diff-del.d-inline - removed
           |  
           span.ct-diff-add.d-inline + added
+        p.ct-diff-summary.fw-bold#ct-demo-summary
         #ct-demo-diff
       #ct-demo-pane-pr.tab-pane(role='tabpanel' aria-labelledby='ct-demo-tab-pr' tabindex='0')
-        #ct-demo-pr
+        //- A mock. `demo` is display text, not a collection in
+        //- static/cms-config.yml; don't register it. The branch and label
+        //- names are the ones ContentTools really uses.
+        p.small.text-muted If this were a real site, Submit would open this pull request. Nothing was sent.
+        .card
+          .card-body
+            h3.h5.card-title Update happy-little-post
+            p.card-text.small.mb-2
+              code cms/demo/happy-little-post
+              |  → 
+              code master
+              |  
+              span.badge.bg-secondary cms/in-review
+            p.card-text.small
+              | 1 commit · 
+              code content/demo/happy-little-post.md
+              |  · 
+              span#ct-demo-pr-added.text-success +0
+              |  
+              span#ct-demo-pr-removed.text-danger −0
+            #ct-demo-pr
