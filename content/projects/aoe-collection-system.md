@@ -5,6 +5,10 @@ description: Helping the Vermont Agency of Education data team adopt a large new
 
 # A New Collection System
 
+<div>
+	<img class="img-fluid img-rounded" src="/files/aoe-edfusion.png" alt="Screenshot of the State Certification screen in edFusion, Vermont's legacy data collection system, showing the 2021 spring collection summary for each submitting organization" />
+</div>
+
 ***
 
 *Part of my work as Education Data Administrator at the Vermont Agency of Education (2019–2026).*
