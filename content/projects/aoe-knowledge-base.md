@@ -29,4 +29,4 @@ It covers the collections, file specifications, codesets, forms, Ed-Fi and a FAQ
 and it has a getting-started guide for new data managers.
 
 It's meant to be the first place you look. When a data manager asks the team a
-question, the answer is often a link to it.
+question, the answer is often a link to this site.
