@@ -30,4 +30,4 @@ child's school.
 
 In its first year, school year 2022, it captured over 10,000 Vermont families,
 helping the state accurately count the poverty level of the students in our
-schools.
+schools. It's been used every year since then.
