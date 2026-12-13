@@ -85,6 +85,9 @@ html(lang='en')
     script(src='/js/bootstrap.bundle.min.js')
     script(src='/js/headroom.min.js')
     script(src='/js/barba.umd.js')
+    //- The /projects/contenttools/ demo's click listener (static/js/). On
+    //- every page because Barba doesn't run a swapped-in page's scripts.
+    script(type='module' src='/js/contenttools-demo.js')
     script.
       //hide the header on scroll
       var init_headroom = function() {

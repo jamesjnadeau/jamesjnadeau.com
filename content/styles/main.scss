@@ -22,6 +22,9 @@ $link-color: #0a58ca,
 
 );
 
+// The ContentTools demo on /projects/contenttools/.
+@use 'contenttools-demo';
+
 
 .serif, h1, h2, h3 {
 	font-family: regular.$font-family-serif;

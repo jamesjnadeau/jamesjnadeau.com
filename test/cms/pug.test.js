@@ -57,6 +57,11 @@ test('the preview renders every Pug post as the build did', async () => {
         const template = document.createElement('template');
         template.innerHTML = window.pugEditor.render(source, url).html;
         const built = new DOMParser().parseFromString(await (await fetch(url)).text(), 'text/html');
+        // Content only the build can render, from Eleventy data the preview
+        // doesn't have (e.g. the demo's sample on /projects/contenttools/).
+        for (const root of [template.content, built]) {
+          for (const el of root.querySelectorAll('[data-build-only]')) el.replaceChildren();
+        }
         return [template.innerHTML, built.getElementById('container').innerHTML];
       }, readFileSync(file, 'utf8'), url);
       const norm = (html) => html.replace(/\s+/g, ' ').replace(/> </g, '><').trim();

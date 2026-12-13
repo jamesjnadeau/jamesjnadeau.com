@@ -72,10 +72,14 @@ export default async function(eleventyConfig) {
     // _site/ first, so a chunk from an older version can't outlive an upgrade.
     // The site's own glue (static/cms/boot.js, netlify.js) lands beside it
     // through the `static` passthrough above; a test keeps the names apart.
+    // element.js and markdown.js are the demo on /projects/contenttools/,
+    // imported only when a visitor presses Start (static/js/contenttools-demo.js).
     const contentTools = "node_modules/@jamesjnadeau/content-tools/dist";
     eleventyConfig.addPassthroughCopy({
         [`${contentTools}/edit.js`]: "cms/edit.js",
         [`${contentTools}/shell.js`]: "cms/shell.js",
+        [`${contentTools}/element.js`]: "cms/element.js",
+        [`${contentTools}/markdown.js`]: "cms/markdown.js",
         [`${contentTools}/chunks`]: "cms/chunks",
         [`${contentTools}/images`]: "cms/images",
         [`${contentTools}/content-tools-content.min.css`]: "cms/content-tools-content.min.css",

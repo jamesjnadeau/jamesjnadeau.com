@@ -1,0 +1,50 @@
+// The ContentTools demo on /projects/contenttools/
+// (content/projects/contenttools.pug, static/js/contenttools-demo.js).
+//
+// The diff rows are built by the demo's script, so every class here also
+// appears in the page's markup (the diff legend); PurgeCSS only keeps rules
+// for classes it can find in the built HTML.
+
+#ct-demo .btn-primary {
+  // Bootstrap's primary blue is 4.45:1 against white text, just under AA;
+  // use the site's darker link blue (main.scss) instead.
+  --bs-btn-bg: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+  --bs-btn-hover-bg: #084298;
+  --bs-btn-hover-border-color: #084298;
+  --bs-btn-disabled-bg: #0a58ca;
+  --bs-btn-disabled-border-color: #0a58ca;
+}
+
+#ct-demo-stage {
+  // The editor replaces the build-time render; holding the height keeps the
+  // page from jumping while it loads.
+  min-height: 24rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #dee2e6;
+  border-radius: .375rem;
+}
+
+.ct-diff {
+  margin: 0;
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .85rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ct-diff-hunk { color: #6f42c1; background: #f3f0ff; }
+.ct-diff-same { color: #495057; }
+.ct-diff-add { color: #0a3622; background: #d1e7dd; }
+.ct-diff-del { color: #58151c; background: #f8d7da; }
+
+.ct-diff-hunk, .ct-diff-same, .ct-diff-add, .ct-diff-del {
+  display: block;
+  padding: 0 .5rem;
+}
+
+#ct-demo-markdown {
+  max-height: 32rem;
+  overflow: auto;
+}

@@ -1,0 +1,133 @@
+---
+title: ContentTools 2 | James J Nadeau
+description: How and why I modernized the ContentTools WYSIWYG editor, with a live demo of its markdown saves.
+---
+
+//- Pug rather than Markdown on purpose: a Markdown page here becomes an
+//- editable entry, and for a signed-in author the site's own in-page editor
+//- would load on it. ContentTools allows one editor per page, so the demo
+//- below would refuse to start. See
+//- docs/superpowers/specs/2026-12-13-contenttools-demo-page-design.md.
+
+h1 ContentTools 2
+
+p
+  | I loved the 
+  a(href='https://github.com/GetmeUK/ContentTools') ContentTools
+  |  editor. You edit a page right where it lives, in the browser, with
+  |  a little floating toolbox. But it was written in CoffeeScript and hadn't
+  |  been maintained since 2022, which made it difficult for me to use on
+  |  projects for other people.
+
+p
+  | I saw an opportunity to use LLM assisted development to migrate it to
+  |  more modern tools. The result is 
+  a(href='https://github.com/jamesjnadeau/ContentTools') my fork
+  | , version 2.
+
+h2 What changed
+
+ul
+  li
+    | CoffeeScript became TypeScript: 130 ES modules, built with Vite instead
+    |  of Grunt and PhantomJS (which won't even run on current Node).
+  li
+    | The tests went from 127 assertions to 1,773 running in a real browser,
+    |  plus a harness that compares the new build against the old 1.6.16 one,
+    |  so the rewrite didn't quietly change how the editor behaves.
+  li
+    | A markdown mode, which limits the editor to what Markdown can express.
+    |  When you save, any block you didn't touch is copied back byte for byte,
+    |  so the diff shows only the paragraph you changed.
+  li
+    | A git-backed CMS on top: every save becomes a branch, a commit and a
+    |  pull request for a person to review.
+  li
+    | Editing happens on the published page itself, with the site's real
+    |  template and stylesheet around it, instead of in an admin screen.
+
+p
+  | It's at 2.0.0-rc.5. It stays a release candidate until I've used it enough 
+  |  against real repositories and projects.
+
+h2 Using it
+
+p
+  | I find the UI/UX of this editor to be excellent, and I love using it to
+  |  edit pages and content. The pages on this site are edited with it, and
+  |  so is 
+  a(href='/projects/vermont-football-officials.org/') Vermont Football Officials
+  | .
+
+p
+  | It does take a bit for others to get used to this type of workflow, with
+  |  git involved. So here's what a save actually turns into.
+
+h2 Try it
+
+p
+  | Press 
+  strong Start editing
+  | , change a word in the first paragraph, then press the green tick (or
+  |  the Save button).
+  |  Nothing is saved, and nothing leaves your browser.
+
+section#ct-demo
+  .d-flex.flex-wrap.gap-2.mb-3
+    button.btn.btn-primary(type='button' data-ct-demo='start') Start editing
+    button.btn.btn-outline-secondary(type='button' data-ct-demo='reset' hidden) Reset
+  p#ct-demo-status.small.text-muted(role='status')
+
+  //- The sample post, rendered at build time from the same file the editor
+  //- fetches (contenttools.11tydata.js). The Pug editor's preview has no
+  //- Eleventy data, so there it's empty; data-build-only tells
+  //- test/cms/pug.test.js to expect that.
+  #ct-demo-stage(data-src='/files/contenttools-demo/happy-little-post.md' data-build-only) !{typeof ctDemo === 'undefined' ? '' : ctDemo.html}
+
+  #ct-demo-output.mt-4(hidden)
+    ul.nav.nav-tabs(role='tablist')
+      li.nav-item(role='none')
+        button#ct-demo-tab-markdown.nav-link.active(type='button' role='tab' data-bs-toggle='tab' data-bs-target='#ct-demo-pane-markdown' aria-controls='ct-demo-pane-markdown' aria-selected='true') Markdown
+      li.nav-item(role='none')
+        button#ct-demo-tab-diff.nav-link(type='button' role='tab' data-bs-toggle='tab' data-bs-target='#ct-demo-pane-diff' aria-controls='ct-demo-pane-diff' aria-selected='false') Diff
+      li.nav-item(role='none')
+        button#ct-demo-tab-pr.nav-link(type='button' role='tab' data-bs-toggle='tab' data-bs-target='#ct-demo-pane-pr' aria-controls='ct-demo-pane-pr' aria-selected='false') Pull request
+    .tab-content.border.border-top-0.p-3
+      #ct-demo-pane-markdown.tab-pane.active(role='tabpanel' aria-labelledby='ct-demo-tab-markdown' tabindex='0')
+        p.small.text-muted The whole file the save produced.
+        pre#ct-demo-markdown.ct-diff
+      #ct-demo-pane-diff.tab-pane(role='tabpanel' aria-labelledby='ct-demo-tab-diff' tabindex='0')
+        p.small.text-muted
+          | Compared with the original file:
+          |  
+          span.ct-diff-hunk.d-inline @@ where
+          |  
+          span.ct-diff-same.d-inline unchanged
+          |  
+          span.ct-diff-del.d-inline - removed
+          |  
+          span.ct-diff-add.d-inline + added
+        p.ct-diff-summary.fw-bold#ct-demo-summary
+        #ct-demo-diff
+      #ct-demo-pane-pr.tab-pane(role='tabpanel' aria-labelledby='ct-demo-tab-pr' tabindex='0')
+        //- A mock. `demo` is display text, not a collection in
+        //- static/cms-config.yml; don't register it. The branch and label
+        //- names are the ones ContentTools really uses.
+        p.small.text-muted If this were a real site, Submit would open this pull request. Nothing was sent.
+        .card
+          .card-body
+            h3.h5.card-title Update happy-little-post
+            p.card-text.small.mb-2
+              code cms/demo/happy-little-post
+              |  → 
+              code master
+              |  
+              span.badge.bg-secondary cms/in-review
+            p.card-text.small
+              | 1 commit · 
+              code content/demo/happy-little-post.md
+              |  · 
+              span#ct-demo-pr-added.text-success +0
+              |  
+              span#ct-demo-pr-removed.text-danger −0
+            #ct-demo-pr
