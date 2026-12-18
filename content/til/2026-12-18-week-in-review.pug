@@ -1,0 +1,40 @@
+---
+date: 2026-12-18
+title: "Week of Dec 14: budget wizards, search, wake word"
+description: "Step-by-step wizards and search-visibility work for the Vermont budget tool, new project pages on this site, and a first wake-word model."
+---
+
+h1 Week of Dec 14: budget wizards, search, wake word
+
+p Most of this week went into #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review') vt-education-budget-review], with project pages added to this site and a small new public repo on the side.
+
+h2 Vermont education budget review
+
+ul
+  li
+    | The what-if tool at /model/ is now a seven-step wizard. Each step shows the real formula with the reader's numbers plugged in, drawn from the engine's own calculation tree rather than written by hand (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/137') #137]).
+  li
+    | A second page, Foundation Formula Best Guess, models how the foundation formula might work under Act 73 as changed by Act 170. The what-if tool was renamed Funding &amp; Taxes (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/140') #140]).
+  li
+    | Combine districts became a nine-step wizard with a town picker and a per-town result table (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/146') #146]).
+  li
+    | Search visibility: canonical links, a filtered sitemap, meta descriptions and small JSON-LD blocks. AI crawlers stay blocked (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/134') #134]).
+  li
+    | Spending charts: 52 supervisory union pages now chart AOE's education spending for FY2023 to FY2026, up from 22 (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/132') #132]).
+  li
+    | Data: I added 16 district budget documents for 13 supervisory unions, each re-fetched from the district's own site and re-hashed against the hashes in the issue (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/138') #138]).
+  li
+    | Phone-width fixes: a Menu button that collapses the nav, and a header tag that no longer breaks mid-word. I also added PostHog events for how people move through the wizards; the PR says nothing a visitor types is sent (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/147') #147]).
+
+h2 This site
+
+ul
+  li
+    | New project pages for Vermont School Budgets, Football Officials, ContentTools (with a live demo) and several Vermont Agency of Education projects, plus a "Working with James" reference page.
+
+h2 Wake word
+
+p
+  | I started a public repo, #[a(href='https://github.com/jamesjnadeau/wake-word') wake-word], for training a "computer please help me" wake word. It has training scripts and a model sanity-check script. The first GPU run's commit message reports recall 0.77 and 4.4 false positives per hour on validation. I then moved to microWakeWord and trained a v3 with hard negatives and a v4 with real-voice clips and slow TTS.
+
+p I also did some work on a private project.
