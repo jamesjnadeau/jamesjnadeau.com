@@ -29,10 +29,10 @@
     "test:html:decks": "html-validate --config .htmlvalidate.decks.json \"_site/presentations/**/*.html\""
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy": "^3.2.0",
     "@11ty/eleventy-navigation": "^0.3.5",
     "@11ty/eleventy-plugin-pug": "^1.0.0",
-    "@11ty/eleventy-plugin-rss": "^2.0.3",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@barba/core": "^2.10.3",
     "@codemirror/language": "^6.12.4",
     "@codemirror/legacy-modes": "^6.5.4",
