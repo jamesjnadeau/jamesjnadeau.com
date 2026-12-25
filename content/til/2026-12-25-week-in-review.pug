@@ -1,0 +1,41 @@
+---
+date: 2026-12-25
+title: "Week of Dec 21: combiner wizard, rate notes, AOE data"
+description: "A step-by-step district combiner, corrected rate notes, a review of the Vermont budget tool's math against the law, and new AOE staffing data."
+---
+
+h1 Week of Dec 21: combiner wizard, rate notes, AOE data
+
+p Nearly all of this week went into #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review') vt-education-budget-review], with one small commit on a private project.
+
+h2 Combine districts
+
+ul
+  li
+    | The combiner is now a nine-step wizard with formula strips and a town picker (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/146') #146]).
+  li
+    | It uses the State's own student counts for every district, which moved the results for Mount Anthony, Bellows Falls, Westminster and Maple Run (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/161') #161]).
+  li
+    | It lists 120 districts and says why 11 places with no school budget are not listed (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/164') #164]). Towns served by two districts get a pooled rate (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/166') #166]).
+  li
+    | Each town now sees its rate today and the change, and there are printable reports and CSV downloads (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/172') #172], #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/163') #163]).
+
+h2 Checking the math
+
+ul
+  li
+    | I reviewed the site's calculations against the law and AOE's published figures (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/171') #171]), then fixed public text that was wrong, including the small and sparse grant law and amounts (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/176') #176]).
+  li
+    | I removed six rate notes that were wrong, and the notes on /my/ now come from the site's own math and the Tax Department's table, showing both numbers and the reason (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/180') #180], #[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/182') #182]).
+  li
+    | Sign-off updates cite Act 24 for the FY2026 yields and nonhomestead rate, and mark the small and sparse grant numbers as contingent (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/192') #192]).
+
+h2 New data and planning
+
+ul
+  li
+    | Imported AOE's preliminary FY2028 LTWADM calculator (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/174') #174]), its staff FTE report (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/203') #203]), and special education counts by AIR cost group (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/205') #205]). Most of that data is not used by anything yet.
+  li
+    | Opened a draft design and plan for standing in for the State's Foundation Formula Calculator by 2027-01-15 (#[a(href='https://github.com/jamesjnadeau/vt-education-budget-review/pull/196') #196]). It is work in progress.
+  li
+    | Draft letters to AOE and to Tax and Legislative Counsel, from the audit, are open as drafts and have not been sent.
